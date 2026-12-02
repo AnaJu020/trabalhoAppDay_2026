@@ -149,7 +149,7 @@
         color: #536f75;
       }
 
-      /* BOTÕES */
+      /* BOTÕES DO CARROSSEL */
 
       .carousel-control-prev,
       .carousel-control-next {
@@ -177,6 +177,108 @@
         margin: 0 5px;
       }
 
+      /* VÍDEO */
+
+      video {
+        display: block;
+        width: 60%;
+        max-width: 600px;
+        height: auto;
+        margin: 30px auto 55px;
+        border-radius: 15px;
+      }
+
+      /* QUIZ */
+
+      .quiz {
+        max-width: 850px;
+        margin: 55px auto 65px;
+        padding: 35px;
+        background: rgba(255, 255, 255, 0.88);
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(37, 85, 94, 0.10);
+      }
+
+      .quiz h2 {
+        text-align: center;
+        color: #326e78;
+        font-size: 30px;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .quiz-intro {
+        text-align: center;
+        color: #6a858b;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin-bottom: 30px;
+      }
+
+      .questao {
+        margin-bottom: 25px;
+        padding: 22px;
+        background: #f5fbfc;
+        border-radius: 15px;
+      }
+
+      .questao h3 {
+        font-size: 18px;
+        color: #326e78;
+        margin-bottom: 18px;
+        line-height: 1.5;
+      }
+
+      .alternativa {
+        display: block;
+        padding: 12px 15px;
+        margin: 9px 0;
+        background: white;
+        border: 1px solid #d5e8eb;
+        border-radius: 10px;
+        cursor: pointer;
+        font-family: Arial, sans-serif;
+        color: #536f75;
+        transition: 0.2s;
+      }
+
+      .alternativa:hover {
+        background: #e8f4f1;
+        border-color: #397e88;
+      }
+
+      .alternativa input {
+        margin-right: 9px;
+        accent-color: #397e88;
+      }
+
+      .quiz button {
+        display: block;
+        margin: 25px auto 0;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 10px;
+        background: #397e88;
+        color: white;
+        font-size: 16px;
+        font-family: Arial, sans-serif;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .quiz button:hover {
+        background: #326e78;
+      }
+
+      #resultado {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        font-size: 17px;
+        font-weight: bold;
+        color: #326e78;
+        margin-top: 22px;
+      }
+
       /* RODAPÉ */
 
       footer {
@@ -185,17 +287,6 @@
         color: #779198;
         font-family: Arial, sans-serif;
         font-size: 13px;
-      }
-
-      video {
-        display: block;
-        width: 60%;
-        max-width: 600px;
-        height: auto;
-        margin-left: auto;
-        margin-right: auto;
-        margin-top: 30px;
-        margin-bottom: 30px;
       }
 
       /* CELULAR */
@@ -247,6 +338,19 @@
         .carousel-control-next {
           width: 10%;
         }
+
+        .quiz {
+          margin: 40px 15px;
+          padding: 22px;
+        }
+
+        .quiz h2 {
+          font-size: 25px;
+        }
+
+        video {
+          width: 90%;
+        }
       }
     </style>
   </head>
@@ -256,7 +360,9 @@
 
     <nav class="navbar">
       <div class="container-fluid">
-        <span class="navbar-text"> DESLOCAMENTO | DIA A DIA E NA FÍSICA </span>
+        <span class="navbar-text">
+          DESLOCAMENTO | DIA A DIA E NA FÍSICA
+        </span>
       </div>
     </nav>
 
@@ -279,6 +385,7 @@
       data-bs-ride="false"
     >
       <div class="carousel-inner">
+
         <!-- SLIDE 1 -->
 
         <div class="carousel-item active">
@@ -368,9 +475,7 @@
 
                 <div class="definitions">
                   <strong>ΔS:</strong> deslocamento.<br />
-
                   <strong>S:</strong> posição final.<br />
-
                   <strong>S₀:</strong> posição inicial.
                 </div>
               </div>
@@ -462,8 +567,7 @@
         data-bs-slide="prev"
       >
         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-
-        <span class="visually-hidden"> Anterior </span>
+        <span class="visually-hidden">Anterior</span>
       </button>
 
       <!-- PRÓXIMO -->
@@ -475,22 +579,174 @@
         data-bs-slide="next"
       >
         <span class="carousel-control-next-icon" aria-hidden="true"></span>
-
-        <span class="visually-hidden"> Próximo </span>
+        <span class="visually-hidden">Próximo</span>
       </button>
     </div>
 
-    <!-- RODAPÉ -->
-
-    <footer>Trabalho de Física | Deslocamento</footer>
-
-    <!-- JAVASCRIPT BOOTSTRAP 5.3.3 -->
+    <!-- VÍDEO -->
 
     <video controls>
       <source src="videoplayback.mp4" type="video/mp4" />
       Seu navegador não suporta a reprodução de vídeos.
     </video>
 
+    <!-- QUESTÕES -->
+
+    <section class="quiz">
+      <h2>Teste seus conhecimentos</h2>
+
+      <p class="quiz-intro">
+        Responda às três questões e descubra o quanto você aprendeu sobre deslocamento.
+      </p>
+
+      <form id="formQuiz">
+
+        <!-- QUESTÃO 1 -->
+
+        <div class="questao">
+          <h3>1. O que é deslocamento na Física?</h3>
+
+          <label class="alternativa">
+            <input type="radio" name="q1" value="a" />
+            A) O tempo gasto durante um movimento.
+          </label>
+
+          <label class="alternativa">
+            <input type="radio" name="q1" value="b" />
+            B) A variação entre a posição inicial e a posição final.
+          </label>
+
+          <label class="alternativa">
+            <input type="radio" name="q1" value="c" />
+            C) A velocidade de um corpo.
+          </label>
+
+          <label class="alternativa">
+            <input type="radio" name="q1" value="d" />
+            D) A distância total de qualquer caminho.
+          </label>
+        </div>
+
+        <!-- QUESTÃO 2 -->
+
+        <div class="questao">
+          <h3>2. Qual é a fórmula utilizada para calcular o deslocamento?</h3>
+
+          <label class="alternativa">
+            <input type="radio" name="q2" value="a" />
+            A) ΔS = S + S₀
+          </label>
+
+          <label class="alternativa">
+            <input type="radio" name="q2" value="b" />
+            B) ΔS = S × S₀
+          </label>
+
+          <label class="alternativa">
+            <input type="radio" name="q2" value="c" />
+            C) ΔS = S - S₀
+          </label>
+
+          <label class="alternativa">
+            <input type="radio" name="q2" value="d" />
+            D) ΔS = S ÷ S₀
+          </label>
+        </div>
+
+        <!-- QUESTÃO 3 -->
+
+        <div class="questao">
+          <h3>
+            3. Uma pessoa está na posição de 5 metros e caminha até 20 metros.
+            Qual foi seu deslocamento?
+          </h3>
+
+          <label class="alternativa">
+            <input type="radio" name="q3" value="a" />
+            A) 5 metros.
+          </label>
+
+          <label class="alternativa">
+            <input type="radio" name="q3" value="b" />
+            B) 20 metros.
+          </label>
+
+          <label class="alternativa">
+            <input type="radio" name="q3" value="c" />
+            C) 25 metros.
+          </label>
+
+          <label class="alternativa">
+            <input type="radio" name="q3" value="d" />
+            D) 15 metros.
+          </label>
+        </div>
+
+        <button type="button" onclick="corrigirQuiz()">
+          Verificar respostas
+        </button>
+
+        <p id="resultado" aria-live="polite"></p>
+
+      </form>
+    </section>
+
+    <!-- RODAPÉ -->
+
+    <footer>Trabalho de Física | Deslocamento</footer>
+
+    <!-- JAVASCRIPT DO QUIZ -->
+
+    <script>
+      function corrigirQuiz() {
+        const respostas = {
+          q1: "b",
+          q2: "c",
+          q3: "d"
+        };
+
+        let acertos = 0;
+        let respondidas = 0;
+
+        for (const questao in respostas) {
+          const selecionada = document.querySelector(
+            'input[name="' + questao + '"]:checked'
+          );
+
+          if (selecionada) {
+            respondidas++;
+
+            if (selecionada.value === respostas[questao]) {
+              acertos++;
+            }
+          }
+        }
+
+        const resultado = document.getElementById("resultado");
+
+        if (respondidas < 3) {
+          resultado.textContent =
+            "Responda às três questões antes de verificar.";
+          return;
+        }
+
+        let mensagem = "Você acertou " + acertos + " de 3 questões!";
+
+        if (acertos === 3) {
+          mensagem += " Parabéns! Você dominou o conteúdo!";
+        } else if (acertos >= 1) {
+          mensagem += " Muito bem! Continue estudando!";
+        } else {
+          mensagem += " Revise o conteúdo e tente novamente.";
+        }
+
+        resultado.textContent = mensagem;
+      }
+    </script>
+
+    <!-- JAVASCRIPT BOOTSTRAP 5.3.3 -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
+
